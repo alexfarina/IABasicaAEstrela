@@ -1,29 +1,17 @@
-# Descrición
+# IABasicaAEstrela
 
-Emprega este arquivo para describir os cambios do teu proxecto.
+Escena 3D en Unity cunlaberinto pequeno onde se visualiza o funcionamento do algoritmo **A\*** entre un
+punto de inicio  e un punto de chegada , mostrando en cada paso como se actualizan os custos dos nodos ata atopar o camiño máis curto.
 
-Utiliza o formato en markdown coas marcas básicas que aparcen no seguinte exemplo:
+## Cambios feitos
+- Tamaño do laberinto: reducido a (`10x10`) para visualizar mellor os nodos.
+- Cámara: axustada a posición e rotación para ver todo o labirinto completo.
 
-# Título principal
-## Subtítulo
+## Algoritmo A*
+A* escolle en cada paso o nodo pendente co menor custo total (`f`) estimado segundo:
 
-Texto normal con **negriña** e *cursiva*.
+`f(n) = g(n) + h(n)`
 
-- Lista 1
-- Lista 2
-
-[Ligazón](https://exemplo.com)
-
-
-```csharp
-using UnityEngine;
-
-public class OlaMundo : MonoBehaviour
-{
-    void Start()
-    {
-        Debug.Log("Ola, mundo desde C#!");
-    }
-}
-
-```
+- **g(n)**: custo real acumulado desde o inicio ata o nodo `n`.
+- **h(n)**: estimación do que falta desde `n` ata a meta.
+- **f(n)**: custo total estimado do camiño pasando por `n`.
