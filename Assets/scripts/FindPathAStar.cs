@@ -71,12 +71,13 @@ public class FindPathAStar : MonoBehaviour {
         Vector3 startLocation = new Vector3(locations[0].x * maze.scale, 0.0f, locations[0].z * maze.scale);
         startNode = new PathMarker(new MapLocation(locations[0].x, locations[0].z),
             0.0f, 0.0f, 0.0f, Instantiate(start, startLocation, Quaternion.identity), null);
+    //Instantiate: crea una copia activa de un objeto o prefab en la escena durante la ejecución del juego
+
 
     // Utiliza a segunda localización como goalNode (xera un GameObject de destino)
         Vector3 endLocation = new Vector3(locations[1].x * maze.scale, 0.0f, locations[1].z * maze.scale);
         goalNode = new PathMarker(new MapLocation(locations[1].x, locations[1].z),
-            0.0f, 0.0f, 0.0f, Instantiate(end, endLocation, Quaternion.identity), null);
-
+            0.0f, 0.0f, 0.0f, Instantiate(end, endLocation, Quaternion.identity), null); 
         // Reseta as estruturas de estado
         open.Clear();
         closed.Clear();
@@ -118,7 +119,11 @@ public class FindPathAStar : MonoBehaviour {
             float f = g + h;
 
             // Crea un GameObject (visual) que mostrará G/H/F e representa este veciño
-            GameObject pathBlock = Instantiate(pathP, new Vector3(neighbour.x * maze.scale, 0.0f, neighbour.z * maze.scale), Quaternion.identity);
+            float x = neighbour.x * maze.scale;
+            float z = neighbour.z * maze.scale;
+            Vector3 posicion = new Vector3(x, 0.0f, z);
+
+            GameObject pathBlock = Instantiate(pathP, posicion, Quaternion.identity); //Instancia o prefab do marcador 
 
             // Actualiza os textos do novo GameObject para mostrar G, H e F
             TextMesh[] values = pathBlock.GetComponentsInChildren<TextMesh>();
